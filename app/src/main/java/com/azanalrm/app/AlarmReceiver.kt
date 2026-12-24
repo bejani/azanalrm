@@ -24,6 +24,15 @@ class AlarmReceiver : BroadcastReceiver() {
             .setAutoCancel(true)
             .build()
         NotificationManagerCompat.from(context).notify(System.currentTimeMillis().toInt(), notification)
+
+        if (intent.getBooleanExtra("personalReminder", false)) {
+            AlarmScheduler.schedulePersonalReminder(
+                context,
+                intent.getStringExtra("title") ?: "یادآوری شخصی",
+                intent.getIntExtra("hour", 0),
+                intent.getIntExtra("minute", 0)
+            )
+        }
     }
 
     companion object { const val CHANNEL_ID = "azan_alarm" }

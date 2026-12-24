@@ -2,8 +2,11 @@ package com.azanalrm.app
 
 import android.Manifest
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -163,7 +166,14 @@ private fun AzanAlarmApp() {
             onSaved = { title, hour, minute ->
                 AlarmScheduler.schedulePersonalReminder(context, title, hour, minute)
                 reminderOpen = false
-                notice = "یادآور «$title» برای ساعت %02d:%02d فعال شد".format(hour, minute)
+                notice = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    !context.getSystemService(android.app.AlarmManager::class.java).canScheduleExactAlarms()
+                ) {
+                    context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}")))
+                    "برای اجرای دقیق آلارم، مجوز آلارم دقیق را در صفحهٔ بازشده فعال کنید."
+                } else {
+                    "یادآور «$title» برای ساعت %02d:%02d فعال شد".format(hour, minute)
+                }
             },
             onClose = { reminderOpen = false }
         )
