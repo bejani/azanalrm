@@ -6,7 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
-import android.provider.Settings
+import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 
@@ -17,7 +17,7 @@ class AlarmReceiver : BroadcastReceiver() {
             NotificationChannel(CHANNEL_ID, "آلارم اذان", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "اعلان زمان اذان‌های فعال"
                 setSound(
-                    Settings.System.DEFAULT_ALARM_ALERT_URI,
+                    Uri.parse("android.resource://${context.packageName}/${R.raw.adhan}"),
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_ALARM)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -45,5 +45,5 @@ class AlarmReceiver : BroadcastReceiver() {
         }
     }
 
-    companion object { const val CHANNEL_ID = "azan_alarm_sound_v2" }
+    companion object { const val CHANNEL_ID = "azan_alarm_adhan_v3" }
 }
