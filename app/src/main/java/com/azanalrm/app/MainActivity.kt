@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
 private fun AzanAlarmApp() {
     val context = LocalContext.current
     var now by remember { mutableStateOf(Date()) }
-    var city by remember { mutableStateOf(CityKey.TEHRAN) }
+    var city by remember { mutableStateOf(CityKey.TABRIZ) }
     var madhab by remember { mutableStateOf(MadhabKey.SHAFI) }
     var alarms by remember { mutableStateOf(mapOf(PrayerKey.FAJR to true, PrayerKey.DHUHR to false, PrayerKey.ASR to false, PrayerKey.MAGHRIB to true, PrayerKey.ISHA to true)) }
     var settingsOpen by remember { mutableStateOf(false) }
