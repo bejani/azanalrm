@@ -110,7 +110,7 @@ private fun AzanAlarmApp() {
                                 Text(PrayerCalculator.displayTime(next.time), color = Color.White, fontSize = 52.sp, fontWeight = FontWeight.Light)
                                 Spacer(Modifier.height(14.dp))
                                 Text("تا ${next.key.title}، ${PrayerCalculator.remaining(next.time, now)}", color = Color.White, fontWeight = FontWeight.Bold)
-                                Text("${city.title} · روش تهران", color = GreenSoft, fontSize = 12.sp)
+                                Text("${city.title} · روش محاسبه استاندارد", color = GreenSoft, fontSize = 12.sp)
                             }
                         }
                     }

@@ -6,7 +6,9 @@ enum class CityKey(val title: String, val latitude: Double, val longitude: Doubl
     TEHRAN("تهران", 35.6892, 51.3890),
     MASHHAD("مشهد", 36.2605, 59.6168),
     ISFAHAN("اصفهان", 32.6546, 51.6680),
-    SHIRAZ("شیراز", 29.5918, 52.5837)
+    SHIRAZ("شیراز", 29.5918, 52.5837),
+    TABRIZ("تبریز", 38.0962, 46.2738),
+    MARAND("مرند", 38.4329, 45.7749)
 }
 
 enum class MadhabKey(val title: String) { SHAFI("شافعی"), HANAFI("حنفی") }
