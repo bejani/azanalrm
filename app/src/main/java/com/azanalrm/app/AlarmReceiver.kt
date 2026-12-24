@@ -19,7 +19,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(intent.getStringExtra("title") ?: "وقت نماز فرا رسیده است")
-            .setContentText("وقت نماز فرا رسیده است.")
+            .setContentText(intent.getStringExtra("text") ?: "وقت نماز فرا رسیده است.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .build()

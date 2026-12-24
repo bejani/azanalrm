@@ -1,6 +1,7 @@
 package com.azanalrm.app
 
 import android.Manifest
+import android.app.TimePickerDialog
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -31,6 +32,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -77,6 +79,7 @@ private fun AzanAlarmApp() {
     var madhab by remember { mutableStateOf(MadhabKey.SHAFI) }
     var alarms by remember { mutableStateOf(mapOf(PrayerKey.FAJR to true, PrayerKey.DHUHR to false, PrayerKey.ASR to false, PrayerKey.MAGHRIB to true, PrayerKey.ISHA to true)) }
     var settingsOpen by remember { mutableStateOf(false) }
+    var reminderOpen by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -131,7 +134,22 @@ private fun AzanAlarmApp() {
                             }
                         }
                     }
-                    item { Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF9ED)), shape = RoundedCornerShape(20.dp)) { Row(modifier = Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Add, contentDescription = null, tint = Gold, modifier = Modifier.size(32.dp)); Spacer(Modifier.width(12.dp)); Column(horizontalAlignment = Alignment.End) { Text("یادآوری شخصی بسازید", color = Ink, fontWeight = FontWeight.ExtraBold); Text("برای کارهای روزانه آلارم جدا تنظیم کنید", color = Muted, fontSize = 12.sp) } } } }
+                    item {
+                        Card(
+                            onClick = { reminderOpen = true },
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF9ED)),
+                            shape = RoundedCornerShape(20.dp)
+                        ) {
+                            Row(modifier = Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Default.Add, contentDescription = null, tint = Gold, modifier = Modifier.size(32.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Column(horizontalAlignment = Alignment.End) {
+                                    Text("یادآوری شخصی بسازید", color = Ink, fontWeight = FontWeight.ExtraBold)
+                                    Text("برای کارهای روزانه آلارم جدا تنظیم کنید", color = Muted, fontSize = 12.sp)
+                                }
+                            }
+                        }
+                    }
                     item { Text("آلارم‌های فعال فردا نیز به‌صورت خودکار تکرار می‌شوند.", modifier = Modifier.fillMaxWidth(), color = Muted, fontSize = 11.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
                 }
             }
@@ -139,6 +157,57 @@ private fun AzanAlarmApp() {
     }
 
     if (settingsOpen) SettingsDialog(city, madhab, { city = it }, { madhab = it }, { settingsOpen = false })
+    if (reminderOpen) {
+        PersonalReminderDialog(
+            context = context,
+            onSaved = { title, hour, minute ->
+                AlarmScheduler.schedulePersonalReminder(context, title, hour, minute)
+                reminderOpen = false
+                notice = "یادآور «$title» برای ساعت %02d:%02d فعال شد".format(hour, minute)
+            },
+            onClose = { reminderOpen = false }
+        )
+    }
+}
+
+@Composable
+private fun PersonalReminderDialog(
+    context: android.content.Context,
+    onSaved: (String, Int, Int) -> Unit,
+    onClose: () -> Unit
+) {
+    var title by remember { mutableStateOf("") }
+    var hour by remember { mutableStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) }
+    var minute by remember { mutableStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.MINUTE)) }
+
+    Dialog(onDismissRequest = onClose) {
+        Card(shape = RoundedCornerShape(22.dp)) {
+            Column(modifier = Modifier.padding(18.dp), horizontalAlignment = Alignment.End) {
+                Text("یادآوری شخصی", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { title = it },
+                    label = { Text("عنوان یادآوری") },
+                    singleLine = true
+                )
+                Spacer(Modifier.height(12.dp))
+                Button(onClick = {
+                    TimePickerDialog(context, { _, selectedHour, selectedMinute ->
+                        hour = selectedHour
+                        minute = selectedMinute
+                    }, hour, minute, true).show()
+                }) {
+                    Text("انتخاب ساعت: %02d:%02d".format(hour, minute))
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = onClose) { Text("انصراف") }
+                    Button(onClick = { onSaved(title.trim(), hour, minute) }, enabled = title.isNotBlank()) { Text("ثبت یادآور") }
+                }
+            }
+        }
+    }
 }
 
 @Composable

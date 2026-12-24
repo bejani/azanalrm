@@ -8,6 +8,7 @@ import java.util.Calendar
 
 object AlarmScheduler {
     private const val BASE_REQUEST_CODE = 9000
+    private const val PERSONAL_REMINDER_REQUEST_CODE = 10000
 
     fun schedule(context: Context, prayer: PrayerItem, index: Int, cityName: String) {
         val alarmManager = context.getSystemService(AlarmManager::class.java)
@@ -40,5 +41,32 @@ object AlarmScheduler {
             )
             alarmManager.cancel(pending)
         }
+    }
+
+    fun schedulePersonalReminder(context: Context, title: String, hour: Int, minute: Int) {
+        val alarmManager = context.getSystemService(AlarmManager::class.java)
+        val intent = Intent(context, AlarmReceiver::class.java).apply {
+            putExtra("title", title)
+            putExtra("text", "زمان یادآوری شما فرا رسیده است.")
+        }
+        val pending = PendingIntent.getBroadcast(
+            context,
+            PERSONAL_REMINDER_REQUEST_CODE,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val calendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+            if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
+        }
+        alarmManager.setInexactRepeating(
+            AlarmManager.RTC_WAKEUP,
+            calendar.timeInMillis,
+            AlarmManager.INTERVAL_DAY,
+            pending
+        )
     }
 }
