@@ -1,0 +1,30 @@
+package com.azanalrm.app
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+
+class AlarmReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, "آلارم اذان", NotificationManager.IMPORTANCE_HIGH).apply {
+                description = "اعلان زمان اذان‌های فعال"
+            }
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setContentTitle(intent.getStringExtra("title") ?: "وقت نماز فرا رسیده است")
+            .setContentText("وقت نماز فرا رسیده است.")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .build()
+        NotificationManagerCompat.from(context).notify(System.currentTimeMillis().toInt(), notification)
+    }
+
+    companion object { const val CHANNEL_ID = "azan_alarm" }
+}
