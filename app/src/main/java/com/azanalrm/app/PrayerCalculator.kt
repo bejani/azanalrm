@@ -15,7 +15,7 @@ object PrayerCalculator {
 
     fun calculate(date: Date, city: CityKey, madhab: MadhabKey): List<PrayerItem> {
         val coordinates = Coordinates(city.latitude, city.longitude)
-        val params = CalculationMethod.Tehran.getParameters().apply {
+        val params = CalculationMethod.MUSLIM_WORLD_LEAGUE.getParameters().apply {
             this.madhab = if (madhab == MadhabKey.HANAFI) Madhab.HANAFI else Madhab.SHAFI
         }
         val prayerTimes = PrayerTimes(coordinates, DateComponents.from(date), params)
