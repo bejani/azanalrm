@@ -148,7 +148,15 @@ private fun SettingsDialog(city: CityKey, madhab: MadhabKey, onCityChange: (City
             Column(modifier = Modifier.padding(18.dp), horizontalAlignment = Alignment.End) {
                 Text("تنظیمات اوقات شرعی", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
                 Spacer(Modifier.height(12.dp)); Text("شهر", color = Muted, fontSize = 12.sp)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { CityKey.entries.forEach { FilterChip(selected = it == city, onClick = { onCityChange(it) }, label = { Text(it.title) }) } }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CityKey.entries.toList().chunked(2).forEach { rowCities ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            rowCities.forEach { cityOption ->
+                                FilterChip(selected = cityOption == city, onClick = { onCityChange(cityOption) }, label = { Text(cityOption.title) })
+                            }
+                        }
+                    }
+                }
                 Spacer(Modifier.height(12.dp)); Text("مذهب فقهی برای محاسبهٔ عصر", color = Muted, fontSize = 12.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { MadhabKey.entries.forEach { FilterChip(selected = it == madhab, onClick = { onMadhabChange(it) }, label = { Text(it.title) }) } }
                 Spacer(Modifier.height(12.dp)); Text("در نسخهٔ بعد، انتخاب موقعیت GPS و روش‌های محاسبهٔ بیشتر اضافه می‌شود.", color = Muted, fontSize = 11.sp)
