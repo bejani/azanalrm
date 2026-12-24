@@ -1,37 +1,27 @@
-# Dependencies
-node_modules/
-.pnpm-store/
+# Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
 
-# Expo legacy workspace
-.expo/
-dist/
-web-build/
-
-# Android Studio / Gradle
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-*.iml
+# Android Studio
 .idea/
+*.iml
+local.properties
+.externalNativeBuild/
+.cxx/
 
-# Native secrets and signing
+# Native signing and secrets
 *.jks
 *.keystore
 *.p12
 *.key
 
-# Runtime and local env
-.env*
-*.log
+# OS and logs
 .DS_Store
 Thumbs.db
+*.log
 
-# TypeScript caches
-*.tsbuildinfo
-
-# Webdev artifacts
-.webdev/
-
-# Expo generated declaration
-expo-env.d.ts
+# Temporary files
+*.swp
+*.swo
+*~

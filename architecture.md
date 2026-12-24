@@ -1,9 +1,9 @@
 # معماری و طراحی Azan Alarm
 
 ## معماری native اندروید
-- پروژهٔ قابل باز شدن در Android Studio در پوشهٔ `android/` قرار دارد.
+- کل ریپو یک پروژهٔ Android Studio است و فایل `settings.gradle.kts` در ریشه قرار دارد.
 - زبان پیاده‌سازی Kotlin و رابط کاربری Jetpack Compose است.
-- محاسبهٔ زمان‌ها در `PrayerCalculator.kt` با کتابخانهٔ `com.batoulapps.adhan` و روش Tehran انجام می‌شود.
+- محاسبهٔ زمان‌ها در `app/src/main/java/com/azanalrm/app/PrayerCalculator.kt` با کتابخانهٔ `com.batoulapps.adhan` و روش Tehran انجام می‌شود.
 - وضعیت انتخاب شهر، مذهب و آلارم‌ها در state صفحه نگهداری می‌شود؛ پایدارسازی تنظیمات در گام بعد با DataStore اضافه می‌شود.
 - زمان‌بندی اعلان‌های روزانه در `AlarmScheduler.kt` انجام می‌شود و `AlarmReceiver.kt` اعلان را در Notification Channel نمایش می‌دهد.
 
