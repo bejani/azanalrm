@@ -2,9 +2,9 @@ package com.azanalrm.app
 
 import com.batoulapps.adhan.CalculationMethod
 import com.batoulapps.adhan.Coordinates
-import com.batoulapps.adhan.DateComponents
 import com.batoulapps.adhan.Madhab
 import com.batoulapps.adhan.PrayerTimes
+import com.batoulapps.adhan.data.DateComponents
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
